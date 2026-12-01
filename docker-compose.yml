@@ -1,0 +1,78 @@
+# Local development stack: Postgres (TimescaleDB + pgvector), Redis, API, worker, beat, web.
+#   cp .env.example .env && docker compose up --build
+name: cse-lens
+
+x-python: &python
+  build:
+    context: apps/api
+  image: cse-lens-api
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://cselens:cselens@db:5432/cselens
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_LOCAL_DIR: /app/var/storage
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16.6-ts2.17.2
+    environment:
+      POSTGRES_USER: cselens
+      POSTGRES_PASSWORD: cselens
+      POSTGRES_DB: cselens
+    ports: ["5432:5432"]
+    volumes: [db:/home/postgres/pgdata]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cselens"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *python
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  api:
+    <<: *python
+    command: ["uvicorn", "cse_lens.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports: ["8000:8000"]
+    volumes: [./apps/api/src:/app/src:ro]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *python
+    command: ["celery", "-A", "cse_lens.worker.celery_app", "worker", "-Q", "ingest,default", "--concurrency", "1", "-l", "INFO"]
+    volumes: [storage:/app/var/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  beat:
+    <<: *python
+    command: ["celery", "-A", "cse_lens.worker.celery_app", "beat", "-l", "INFO", "-s", "/tmp/celerybeat-schedule"]
+    depends_on:
+      worker: { condition: service_started }
+
+  web:
+    build:
+      context: apps/web
+    environment:
+      API_URL: http://api:8000
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_started }
+
+volumes:
+  db:
+  storage:

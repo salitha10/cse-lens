@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Design tokens from the CSE Lens prototype (ui-design/cse-lens-prototype.html).
+   Sapphire is the only brand hue; green, amber and red are reserved for Buy / Hold / Sell
+   and for price moves. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #edf0f5;
+  --line: #dce1ea;
+  --fg: #0e1726;
+  --muted: #5a6577;
+  --accent: #2340c8;
+  --accent-soft: #e5eafd;
+  --accent-fg: #ffffff;
+  --buy: #0e8a5c;
+  --buy-soft: #dff3ea;
+  --hold: #a86a12;
+  --hold-soft: #fbefd9;
+  --sell: #c2362b;
+  --sell-soft: #fbe3e0;
+  --up: #0e8a5c;
+  --down: #c2362b;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f1c;
+    --surface: #111829;
+    --surface-2: #172036;
+    --line: #253049;
+    --fg: #e6ebf4;
+    --muted: #94a0b7;
+    --accent: #8297ff;
+    --accent-soft: #1b2550;
+    --accent-fg: #0a0f1c;
+    --buy: #3cc892;
+    --buy-soft: #0f2e24;
+    --hold: #e3aa4e;
+    --hold-soft: #33260f;
+    --sell: #f26c61;
+    --sell-soft: #3a1713;
+    --up: #3cc892;
+    --down: #f26c61;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0f1c;
+  --surface: #111829;
+  --surface-2: #172036;
+  --line: #253049;
+  --fg: #e6ebf4;
+  --muted: #94a0b7;
+  --accent: #8297ff;
+  --accent-soft: #1b2550;
+  --accent-fg: #0a0f1c;
+  --buy: #3cc892;
+  --buy-soft: #0f2e24;
+  --hold: #e3aa4e;
+  --hold-soft: #33260f;
+  --sell: #f26c61;
+  --sell-soft: #3a1713;
+  --up: #3cc892;
+  --down: #f26c61;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-buy: var(--buy);
+  --color-buy-soft: var(--buy-soft);
+  --color-hold: var(--hold);
+  --color-hold-soft: var(--hold-soft);
+  --color-sell: var(--sell);
+  --color-sell-soft: var(--sell-soft);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --radius-panel: var(--radius);
+  --font-display: var(--font-sora), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}

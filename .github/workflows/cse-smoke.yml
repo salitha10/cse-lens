@@ -1,0 +1,25 @@
+# Calls each cse.lk endpoint once and checks the parser still finds data.
+# Runs on weekdays after the CSE closes, and on demand. It never blocks merges.
+name: cse-smoke
+
+on:
+  schedule:
+    - cron: "30 10 * * 1-5" # 16:00 Sri Lanka time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run python -m cse_lens.datasource.smoke

@@ -1,0 +1,6 @@
+{"reqTradeSummery": [
+  {"id": 204, "name": "JOHN KEELLS HOLDINGS PLC", "symbol": "JKH.N0000", "quantity": 1520, "percentageChange": 1.87, "change": 3.7, "price": 201.5, "previousClose": 197.8, "high": 203.0, "low": 198.0, "open": 198.25, "lastTradedTime": 1764580800000, "turnover": 412345678.5, "sharevolume": 2049321, "tradevolume": 1520, "marketCap": 352123456789.0},
+  {"id": 310, "name": "COMMERCIAL BANK OF CEYLON PLC", "symbol": "COMB.N0000", "percentageChange": -0.92, "change": -1.25, "price": "134.75", "previousClose": "136.00", "high": "136.50", "low": "134.25", "open": "136.00", "lastTradedTime": "1764580500000", "turnover": "98,765,432.00", "sharevolume": "733000", "tradevolume": "412", "marketCap": "178000000000"},
+  {"id": 999, "name": "NO TRADES PLC", "symbol": "NTP.N0000", "price": null, "percentageChange": null, "lastTradedTime": null},
+  {"name": "MISSING SYMBOL ROW"}
+]}
