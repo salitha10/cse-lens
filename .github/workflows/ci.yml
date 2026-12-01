@@ -23,16 +23,17 @@ jobs:
       postgres:
         image: timescale/timescaledb-ha:pg16.6-ts2.17.2
         env:
+          # Throwaway container reachable only from this job: trust auth, no password.
           POSTGRES_USER: cselens
-          POSTGRES_PASSWORD: cselens
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: cselens_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U cselens"
           --health-interval 5s --health-timeout 5s --health-retries 20
     env:
-      TEST_DATABASE_URL: postgresql+psycopg://cselens:cselens@localhost:5432/cselens_test
-      DATABASE_URL: postgresql+psycopg://cselens:cselens@localhost:5432/cselens_test
+      TEST_DATABASE_URL: postgresql+psycopg://cselens@localhost:5432/cselens_test
+      DATABASE_URL: postgresql+psycopg://cselens@localhost:5432/cselens_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
